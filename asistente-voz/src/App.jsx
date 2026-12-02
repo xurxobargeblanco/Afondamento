@@ -23,7 +23,17 @@ function App() {
       setTranscript(event.results[0][0].transcript)
     }
     recognition.onerror = (event) => {
-      setTranscript('Erro: ' + event.error)
+      console.log('Erro de voz:', event.error, event)
+
+      const mensaxes = {
+        'no-speech': 'Non se detectou voz. Fala xusto despois de premer o botón.',
+        'network': 'Erro de rede: o recoñecemento precisa conexión.',
+        'not-allowed': 'Permiso do micrófono denegado.',
+        'audio-capture': 'Non se atopa ningún micrófono.',
+        'aborted': 'A escoita foi interrompida.',
+      }
+
+      setTranscript(mensaxes[event.error] || 'Erro descoñecido: ' + event.error)
     }
 
     recognitionRef.current = recognition
@@ -47,3 +57,4 @@ function App() {
 }
 
 export default App
+

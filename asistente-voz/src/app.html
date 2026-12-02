@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="gl">
+<body>
+  <p id="saida"></p>
+
+  <script>
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition
+    const recognition = new SR()
+    recognition.lang = 'es-ES'
+
+    recognition.onresult = (e) => {
+      saida.textContent = e.results[0][0].transcript
+    }
+    recognition.onerror = (e) => {
+      saida.textContent = 'Erro: ' + e.error
+    }
+
+    recognition.start()
+  </script>
+  
+</body>
+</html>
